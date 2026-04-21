@@ -14,7 +14,7 @@ public class Patient extends Person {
 
     // --- Doctor assignment (done by the system / receptionist) ---
 
-    public void assignDoctor(Doctor doctor) {
+    public void assignDoctor(Doctor doctor) throws InvalidPatientDataException {
         if (doctor == null) {
             throw new InvalidPatientDataException("Cannot assign a null doctor to patient.");
         }

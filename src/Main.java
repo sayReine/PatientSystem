@@ -52,8 +52,8 @@ public class Main {
         try {
             Patient badPhone = new Patient("Bob", "Mugisha", "abc-not-a-phone");
             System.out.println("Created: " + badPhone.getFullName()); // should not reach here
-        } catch (InvalidPatientDataException e) {
-            System.out.println("✅ Caught (InvalidPatientDataException): " + e.getMessage());
+        } catch (HospitalException e) {
+            System.out.println("✅ Caught (" + e.getClass().getSimpleName() + "): " + e.getMessage());
         }
 
         // ── 3. BLANK DOCTOR SPECIALIZATION ───────────────────────────────
@@ -63,8 +63,8 @@ public class Main {
         try {
             Doctor noSpec = new Doctor("Paul", "Nzeyimana", "0788000002", "   ");
             System.out.println("Created: " + noSpec.getFullName()); // should not reach here
-        } catch (InvalidPatientDataException e) {
-            System.out.println("✅ Caught (InvalidPatientDataException): " + e.getMessage());
+        } catch (HospitalException e) {
+            System.out.println("✅ Caught (" + e.getClass().getSimpleName() + "): " + e.getMessage());
         }
 
         // ── 4. APPOINTMENT WITH PAST DATE ─────────────────────────────────
@@ -93,7 +93,7 @@ public class Main {
 
             Appointment badDate = new Appointment(child, drMugo, "15/12/2026"); // wrong format
             badDate.showAppointment();
-        } catch (AppointmentException e) {
+        } catch (AppointmentException | InvalidPatientDataException e) {
             System.out.println("✅ Caught (AppointmentException): " + e.getMessage());
         }
 

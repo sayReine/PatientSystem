@@ -9,7 +9,7 @@ public abstract class Person {
     private final String lastName;
     private final String phone;
 
-    public Person(String firstName, String lastName, String phone) {
+    public Person(String firstName, String lastName, String phone) throws InvalidPatientDataException {
         validateName(firstName, "First name");
         validateName(lastName, "Last name");
         validatePhone(phone);
@@ -20,7 +20,7 @@ public abstract class Person {
 
     // --- Validation helpers (unchecked exceptions) ---
 
-    private void validateName(String name, String field) {
+    private void validateName(String name, String field) throws InvalidPatientDataException {
         if (name == null || name.trim().isEmpty()) {
             throw new InvalidPatientDataException(field + " cannot be blank.");
         }
@@ -29,7 +29,7 @@ public abstract class Person {
         }
     }
 
-    private void validatePhone(String phone) {
+    private void validatePhone(String phone) throws InvalidPatientDataException {
         if (phone == null || phone.trim().isEmpty()) {
             throw new InvalidPatientDataException("Phone number cannot be blank.");
         }
