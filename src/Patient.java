@@ -1,18 +1,41 @@
-public class Patient extends Person {
-    private String patientId;
-    private String disease;
+import exceptions.InvalidPatientDataException;
 
-    public Patient(String id, String firstName, String lastName, String phone,
-                   String patientId, String disease) {
-        super(id, firstName, lastName, phone);
-        this.patientId = patientId;
-        this.disease = disease;
+
+public class Patient extends Person {
+    private static int counter = 1000;
+
+    private final String patientId;   // auto-generated, e.g. "P1001"
+    private Doctor assignedDoctor;    // assigned by the system, not the patient
+
+    public Patient(String firstName, String lastName, String phone) {
+        super(firstName, lastName, phone);
+        this.patientId = "P" + (++counter);
+    }
+
+    // --- Doctor assignment (done by the system / receptionist) ---
+
+    public void assignDoctor(Doctor doctor) {
+        if (doctor == null) {
+            throw new InvalidPatientDataException("Cannot assign a null doctor to patient.");
+        }
+        this.assignedDoctor = doctor;
+    }
+
+    public Doctor getAssignedDoctor() {
+        return assignedDoctor;
+    }
+
+    public String getPatientId() {
+        return patientId;
     }
 
     @Override
     public void displayInfo() {
-        System.out.println("Patient: " + getFullName());
-        System.out.println("Patient ID: " + patientId);
-        System.out.println("Disease: " + disease);
+        System.out.println("=== Patient Info ===");
+        System.out.println("ID        : " + patientId);
+        System.out.println("Name      : " + getFullName());
+        System.out.println("Phone     : " + getPhone());
+        System.out.println("Doctor    : " +
+                (assignedDoctor != null ? assignedDoctor.getFullName() : "Not yet assigned"));
     }
 }

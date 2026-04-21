@@ -1,17 +1,46 @@
-public abstract class Person {
-    private String id;
-    private String firstName;
-    private String lastName;
-    private String phone;
+import exceptions.InvalidPatientDataException;
 
-    public Person(String id, String firstName, String lastName, String phone) {
-        this.id = id;
+/**
+ * Abstract base class representing any person in the hospital system.
+ * ID is auto-generated per subclass — no need for the user to supply it twice.
+ */
+public abstract class Person {
+    private final String firstName;
+    private final String lastName;
+    private final String phone;
+
+    public Person(String firstName, String lastName, String phone) {
+        validateName(firstName, "First name");
+        validateName(lastName, "Last name");
+        validatePhone(phone);
         this.firstName = firstName;
         this.lastName = lastName;
         this.phone = phone;
     }
 
-    // Getters (Encapsulation)
+    // --- Validation helpers (unchecked exceptions) ---
+
+    private void validateName(String name, String field) {
+        if (name == null || name.trim().isEmpty()) {
+            throw new InvalidPatientDataException(field + " cannot be blank.");
+        }
+        if (!name.matches("[A-Za-z .'-]+")) {
+            throw new InvalidPatientDataException(field + " '" + name + "' contains invalid characters.");
+        }
+    }
+
+    private void validatePhone(String phone) {
+        if (phone == null || phone.trim().isEmpty()) {
+            throw new InvalidPatientDataException("Phone number cannot be blank.");
+        }
+        if (!phone.matches("\\+?[0-9]{7,15}")) {
+            throw new InvalidPatientDataException(
+                    "Phone '" + phone + "' is invalid. Use 7–15 digits, optional leading '+'.");
+        }
+    }
+
+    // --- Getters ---
+
     public String getFullName() {
         return firstName + " " + lastName;
     }
@@ -20,6 +49,6 @@ public abstract class Person {
         return phone;
     }
 
-    // Abstract method (Abstraction + Polymorphism)
+    // --- Polymorphic display ---
     public abstract void displayInfo();
 }
