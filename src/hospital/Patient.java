@@ -7,7 +7,7 @@ public class Patient extends Person {
     private Doctor assignedDoctor;
 
     public Patient(String firstName, String lastName, String phone) throws Throwable {
-        super(firstName, lastName, phone, phone);
+        super(firstName, lastName, phone); // fixed — was passing phone twice
         this.patientId = "P" + (++counter);
     }
 

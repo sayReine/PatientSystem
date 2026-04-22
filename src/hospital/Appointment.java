@@ -5,7 +5,7 @@ public class Appointment {
     private final Doctor  doctor;
     private final String  date;
 
-    public Appointment(String patient, Doctor doctor, String date) {
+    public Appointment(Patient patient, Doctor doctor, String date) { // fixed: String → Patient
         if (patient == null)
             throw new AppointmentException("Patient cannot be null.");
         if (doctor == null)

@@ -5,7 +5,7 @@ public abstract class Person {
     private final String lastName;
     private final String phone;
 
-    public Person(String firstName, String lastName, String phone, String s) throws Throwable {
+    public Person(String firstName, String lastName, String phone) throws Throwable {
         if (firstName == null || firstName.trim().isEmpty())
             throw new Throwable("First name cannot be blank.");
         if (lastName == null || lastName.trim().isEmpty())

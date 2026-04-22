@@ -7,14 +7,14 @@ public class Doctor extends Person {
     private final String specialization;
 
     public Doctor(String firstName, String lastName, String phone, String specialization) throws Throwable {
-        super(firstName, lastName, phone, phone);
+        super(firstName, lastName, phone); // fixed — was passing phone twice
         if (specialization == null || specialization.trim().isEmpty())
             throw new InvalidPatientDataException("Specialization cannot be blank.");
         this.specialization = specialization;
         this.doctorId = "D" + (++counter);
     }
 
-    public MedicalRecord diagnoseAndTreat(String patient, String diagnosis, String treatment) {
+    public MedicalRecord diagnoseAndTreat(Patient patient, String diagnosis, String treatment) {
         if (patient == null)
             throw new MedicalRecordException("Patient cannot be null.");
         if (patient.getAssignedDoctor() == null || !patient.getAssignedDoctor().equals(this))
@@ -37,11 +37,5 @@ public class Doctor extends Person {
         System.out.println("Name           : " + getFullName());
         System.out.println("Phone          : " + getPhone());
         System.out.println("Specialization : " + specialization);
-    }
-
-    public String getFullName() {
-    }
-
-    public String getPhone() {
     }
 }
