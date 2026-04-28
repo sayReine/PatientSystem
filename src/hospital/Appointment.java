@@ -1,4 +1,5 @@
 package hospital;
+import java.io.*;
 
 public class Appointment {
     private final Patient patient;
@@ -20,6 +21,26 @@ public class Appointment {
         this.doctor  = doctor;
         this.date    = date;
     }
+
+    public String toFileString() {
+        return patient.getPatientId() + "," + doctor.getDoctorId() + "," + date;
+    }
+
+    public static void saveToFile(Appointment appt) {
+        try (FileWriter fw = new FileWriter("appointments.txt", true)) {
+            fw.write(
+                    appt.getPatient().getPatientId() + "," +
+                            appt.getDoctor().getDoctorId() + "," +
+                            appt.getDate() + "\n"
+            );
+        } catch (IOException e) {
+            System.out.println("Error saving appointment: " + e.getMessage());
+        }
+    }
+
+    public Patient getPatient() { return patient; }
+    public Doctor getDoctor()   { return doctor; }
+    public String getDate()     { return date; }
 
     public void showAppointment() {
         System.out.println("=== Appointment ===");

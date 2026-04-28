@@ -1,4 +1,5 @@
 package hospital;
+import java.io.*;
 
 import java.util.HashMap;
 import java.util.HashSet;
@@ -63,10 +64,86 @@ public class Hospital {
         return specializations;
     }
 
+
+    public void saveDoctorsToFile() {
+        try (FileWriter fw = new FileWriter("doctors.txt")) {
+            for (Doctor d : doctors.values()) {
+                fw.write(
+                        d.getDoctorId() + "," +
+                                d.getFullName() + "," +
+                                d.getPhone() + "," +
+                                d.getSpecialization() + "\n"
+                );
+            }
+        } catch (IOException e) {
+            System.out.println("Error saving doctors: " + e.getMessage());
+        }
+    }
+
     public void displayHospitalSummary() {
         System.out.println("=== Hospital Summary ===");
         System.out.println("Doctors         : " + doctors.size());
         System.out.println("Patients        : " + patients.size());
         System.out.println("Specializations : " + specializations);
+    }
+
+    public void loadAllData() {
+        // Load doctors first
+        java.util.List<Doctor> loadedDoctors = Doctor.loadFromFile();
+        for (Doctor d : loadedDoctors) {
+            doctors.put(d.getDoctorId(), d);
+            specializations.add(d.getSpecialization());
+        }
+
+        // Load patients and link to doctors
+        java.util.List<Patient> loadedPatients = Patient.loadFromFile();
+        for (Patient p : loadedPatients) {
+            patients.put(p.getPatientId(), p);
+            // Link to assigned doctor if any
+            String doctorId = p.getAssignedDoctorId();
+            if (doctorId != null && !doctorId.equals("null")) {
+                Doctor doc = doctors.get(doctorId);
+                if (doc != null) {
+                    p.assignDoctor(doc);
+                    doc.addPatient(p);
+                }
+            }
+        }
+    }
+
+    public void saveAllData() {
+        saveDoctorsToFile();
+        savePatientsToFile();
+    }
+
+    public void savePatientsToFile() {
+        try (FileWriter fw = new FileWriter("patients.txt")) {
+            for (Patient p : patients.values()) {
+                fw.write(p.toFileString() + "\n");
+            }
+        } catch (IOException e) {
+            System.out.println("Error saving patients: " + e.getMessage());
+        }
+    }
+
+    void displayPatientsFromFile() {
+        try (BufferedReader br = new BufferedReader(new FileReader("patients.txt"))) {
+
+            String line;
+
+            System.out.println("=== PATIENT LIST (FROM FILE) ===");
+
+            while ((line = br.readLine()) != null) {
+                String[] data = line.split(",");
+
+                String patientId = data[0];
+                String name = data[1];
+
+                System.out.println(patientId + " - " + name);
+            }
+
+        } catch (IOException e) {
+            System.out.println("Error reading patients file: " + e.getMessage());
+        }
     }
 }

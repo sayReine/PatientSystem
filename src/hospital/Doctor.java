@@ -1,7 +1,7 @@
 package hospital;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.io.*;
+import java.util.*;
 
 public class Doctor extends Person {
     private static int counter = 200;
@@ -23,6 +23,15 @@ public class Doctor extends Person {
             throw new InvalidPatientDataException("Specialization cannot be blank.");
         this.specialization = specialization;
         this.doctorId = "D" + (++counter);
+    }
+
+    // Package-private constructor for loading from file
+    Doctor(String doctorId, String firstName, String lastName, String phone, String specialization) throws Throwable {
+        super(firstName, lastName, phone);
+        if (specialization == null || specialization.trim().isEmpty())
+            throw new InvalidPatientDataException("Specialization cannot be blank.");
+        this.specialization = specialization;
+        this.doctorId = doctorId;
     }
 
     // --- Patient list operations ---
@@ -71,6 +80,41 @@ public class Doctor extends Person {
 
     public String getDoctorId()       { return doctorId; }
     public String getSpecialization() { return specialization; }
+
+
+    public String toFileString() {
+        return doctorId + "," + getFullName() + "," + getPhone() + "," + specialization;
+    }
+
+    public static void saveToFile(Doctor doctor) {
+        try (FileWriter fw = new FileWriter("doctors.txt", true)) {
+            fw.write(doctor.toFileString() + "\n");
+        } catch (IOException e) {
+            System.out.println("Error saving doctor: " + e.getMessage());
+        }
+    }
+
+    public static List<Doctor> loadFromFile() {
+        List<Doctor> doctors = new ArrayList<>();
+
+        try (BufferedReader br = new BufferedReader(new FileReader("doctors.txt"))) {
+            String line;
+
+            while ((line = br.readLine()) != null) {
+                String[] data = line.split(",");
+
+                String[] names = data[1].split(" ");
+                Doctor d = new Doctor(data[0], names[0], names[1], data[2], data[3]);
+
+                doctors.add(d);
+            }
+
+        } catch (Throwable e) {
+            System.out.println("Error loading doctors: " + e.getMessage());
+        }
+
+        return doctors;
+    }
 
     @Override
     public void displayInfo() {

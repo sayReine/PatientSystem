@@ -1,4 +1,5 @@
 package hospital;
+import java.io.*;
 
 
 public class MedicalRecord {
@@ -12,6 +13,18 @@ public class MedicalRecord {
         this.issuedBy = issuedBy;
         this.diagnosis = diagnosis;
         this.treatment = treatment;
+    }
+
+    public String toFileString() {
+        return patient.getPatientId() + "," + issuedBy.getDoctorId() + "," + diagnosis + "," + treatment;
+    }
+
+    public static void saveToFile(MedicalRecord record) {
+        try (FileWriter fw = new FileWriter("records.txt", true)) {
+            fw.write(record.toFileString() + "\n");
+        } catch (IOException e) {
+            System.out.println("Error saving record: " + e.getMessage());
+        }
     }
 
     public void displayRecord() {
